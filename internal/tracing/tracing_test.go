@@ -137,9 +137,8 @@ func TestInitialize_Enabled(t *testing.T) {
 
 	tracer, shutdown, err := Initialize(cfg, logger)
 	if err != nil {
-		// If connection fails, that's OK - we're just testing the initialization path
-		t.Logf("initialize returned error (expected if no OTLP endpoint): %v", err)
-		return
+		// The exporter connects lazily, so no OTLP endpoint is needed here.
+		t.Fatalf("Initialize: %v", err)
 	}
 
 	if tracer == nil {
