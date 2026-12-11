@@ -21,6 +21,11 @@ unreleased work and will be versioned when a release tag is cut.
 - **Go 1.26.10** — raises the minimum Go version from 1.26.9 to 1.26.10
   to fix [GO-2026-6809](https://pkg.go.dev/vuln/GO-2026-6809) in
   the standard library’s `crypto/x509` package.
+- **Dependency bumps** — `github.com/klauspost/compress` moves to 1.20.2
+  ([GHSA-fpmh-frq8-7rj8](https://github.com/advisories/GHSA-fpmh-frq8-7rj8))
+  and `golang.org/x/net` to 0.64.0
+  ([GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051),
+  [GO-2026-7052](https://pkg.go.dev/vuln/GO-2026-7052)).
 
 ## [0.23.0] — 2026-10-14
 
