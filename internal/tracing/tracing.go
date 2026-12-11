@@ -63,10 +63,9 @@ func Initialize(cfg Config, logger *slog.Logger) (trace.Tracer, func(context.Con
 	// Create resource with service name
 	res, err := resource.Merge(
 		resource.Default(),
-		resource.NewWithAttributes(
-			semconv.SchemaURL,
-			semconv.ServiceName(cfg.ServiceName),
-		),
+		// Schemaless: a pinned schema URL conflicts with the SDK default
+		// resource whenever an SDK update moves to a newer schema.
+		resource.NewSchemaless(semconv.ServiceName(cfg.ServiceName)),
 	)
 	if err != nil {
 		return nil, nil, fmt.Errorf("create resource: %w", err)

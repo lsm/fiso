@@ -10,6 +10,11 @@ unreleased work and will be versioned when a release tag is cut.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Tracing startup** — Flow and Link binaries no longer exit at startup
+  with `conflicting Schema URL` when `FISO_OTEL_ENABLED=true`.
+
 ### Docs
 
 - **README** — the README now opens with what Fiso is, who it is for,
